@@ -1,0 +1,42 @@
+[
+  {
+    "id": "green-hardwares",
+    "slug": "green-hardwares",
+    "title": "Green Hardwares",
+    "category": "Web Development",
+    "year": "2026",
+    "description": "Modern hardware store website showcasing products, categories, and direct customer inquiry experience.",
+    "thumbnail": "",
+    "coverImage": "",
+    "screenshots": [],
+    "technologies": [],
+    "liveUrl": "https://www.greenhardwares.in/",
+    "featured": true,
+    "details": {
+      "overview": "Live business website built for Green Hardwares with clean product browsing, fast loading, and mobile-friendly navigation.",
+      "challenge": "Present a wide hardware catalog cleanly across desktop and mobile devices.",
+      "solution": "Built a fast, structured web storefront focused on clarity and easy product discovery.",
+      "deliverables": ["Business Website", "Responsive Design", "Live Deployment"]
+    }
+  },
+  {
+    "id": "photo-studio",
+    "slug": "photo-studio",
+    "title": "Photo Studio",
+    "category": "Web Design",
+    "year": "2026",
+    "description": "Minimal photography studio showcase website crafted to highlight visual storytelling, galleries, and bookings.",
+    "thumbnail": "",
+    "coverImage": "",
+    "screenshots": [],
+    "technologies": [],
+    "liveUrl": "https://rvkarthi.github.io/photostudio1/",
+    "featured": true,
+    "details": {
+      "overview": "Live portfolio and showcase website for a photography studio featuring visual-first layouts and smooth browsing.",
+      "challenge": "Keep the photography front and center without visual clutter.",
+      "solution": "Designed a clean editorial layout with balanced typography and fast gallery presentation.",
+      "deliverables": ["Portfolio Website", "Gallery Layout", "Mobile Optimization"]
+    }
+  }
+]
