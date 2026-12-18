@@ -124,7 +124,7 @@ export function ServicesSection() {
                   </div>
                 </div>
 
-                <span className="font-display text-lg sm:text-xl font-normal tracking-wider text-white/45 tabular-nums">
+                <span className="font-display text-lg sm:text-xl font-normal tracking-wider text-white/60 tabular-nums">
                   {service.number}
                 </span>
               </div>

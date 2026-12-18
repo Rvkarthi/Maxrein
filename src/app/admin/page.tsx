@@ -311,7 +311,7 @@ export default function LocalAdminPage() {
               type="text"
               value={form.thumbnail}
               onChange={(e) => setForm((f) => ({ ...f, thumbnail: e.target.value }))}
-              placeholder="/media/work-atrium.png"
+              placeholder="/media/work-atrium.webp"
               className="w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-ink outline-none focus:border-ink"
             />
           </div>

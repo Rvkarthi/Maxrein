@@ -24,7 +24,7 @@ export const metadata = {
       'Innovative software solutions, modern digital products, and GSAP-crafted web experiences.',
     type: 'website',
     locale: 'en_US',
-    images: ['/media/hero-ribbon.png'],
+    images: ['/media/hero-ribbon.webp'],
   },
 }
 

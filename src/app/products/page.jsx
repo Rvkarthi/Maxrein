@@ -77,8 +77,11 @@ export default function ProductsPage() {
           >
             <div className="relative h-64 overflow-hidden bg-surface-elevated">
               <img
-                src="/media/products-dashboard.png"
+                src="/media/products-dashboard.webp"
                 alt={product.name}
+                width={1200}
+                height={800}
+                loading="lazy"
                 className="h-full w-full object-cover"
               />
               <span className="absolute top-4 left-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-ink backdrop-blur-md">

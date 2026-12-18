@@ -1,12 +1,31 @@
+import dynamic from 'next/dynamic'
 import { Hero } from '../components/sections/Hero'
-import { AboutSection } from '../components/sections/AboutSection'
-import { ClientsSection } from '../components/sections/ClientsSection'
-import { ServicesSection } from '../components/sections/ServicesSection'
-import { ProductsSection } from '../components/sections/ProductsSection'
-import { WorksSection } from '../components/sections/WorksSection'
-import { ProcessSection } from '../components/sections/ProcessSection'
-import { TechStackStrip } from '../components/sections/TechStackStrip'
-import { FaqSection } from '../components/sections/FaqSection'
+
+const AboutSection = dynamic(() =>
+  import('../components/sections/AboutSection').then((m) => m.AboutSection)
+)
+
+const ClientsSection = dynamic(() =>
+  import('../components/sections/ClientsSection').then((m) => m.ClientsSection)
+)
+const ServicesSection = dynamic(() =>
+  import('../components/sections/ServicesSection').then((m) => m.ServicesSection)
+)
+const ProductsSection = dynamic(() =>
+  import('../components/sections/ProductsSection').then((m) => m.ProductsSection)
+)
+const WorksSection = dynamic(() =>
+  import('../components/sections/WorksSection').then((m) => m.WorksSection)
+)
+const ProcessSection = dynamic(() =>
+  import('../components/sections/ProcessSection').then((m) => m.ProcessSection)
+)
+const TechStackStrip = dynamic(() =>
+  import('../components/sections/TechStackStrip').then((m) => m.TechStackStrip)
+)
+const FaqSection = dynamic(() =>
+  import('../components/sections/FaqSection').then((m) => m.FaqSection)
+)
 
 export default function HomePage() {
   return (

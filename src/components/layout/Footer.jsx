@@ -89,8 +89,10 @@ export function Footer() {
           className="pointer-events-none hidden lg:block absolute inset-y-0 right-0 w-[44%] overflow-hidden"
         >
           <img
-            src="/media/wave-ribbons.png"
+            src="/media/wave-ribbons.webp"
             alt=""
+            width={1200}
+            height={800}
             loading="lazy"
             className="h-full w-full object-cover object-right select-none"
           />
@@ -177,7 +179,7 @@ export function Footer() {
                 <span key={idx} className="inline-flex items-center gap-5 pr-5">
                   <span
                     className={`font-display text-2xl font-medium tracking-[0.06em] sm:text-[1.7rem] ${
-                      idx % 2 === 0 ? 'text-ink/40' : 'text-ink/20'
+                      idx % 2 === 0 ? 'text-ink/65' : 'text-ink/50'
                     }`}
                   >
                     {item}

@@ -1,9 +1,11 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
-import { gsap, SplitText, useGSAP } from '../../lib/gsap'
+
+const Threads = dynamic(() => import('../Threads'), { ssr: false })
 
 const HERO_SLIDES = [
   {
@@ -30,51 +32,28 @@ const HERO_SLIDES = [
 
 export function Hero() {
   const containerRef = useRef(null)
-  const eyebrowRef = useRef(null)
-  const headlineRef = useRef(null)
-  const ctaRef = useRef(null)
   const slideSubRef = useRef(null)
   const heroCopyRef = useRef(null)
   const ribbonRef = useRef(null)
+  const [mountThreads, setMountThreads] = useState(false)
   const [slideIndex, setSlideIndex] = useState(1)
   const activeSlide = HERO_SLIDES[slideIndex - 1] || HERO_SLIDES[0]
 
-  useGSAP(
-    () => {
+  useEffect(() => {
+    let cancelled = false
+    let cleanupGsap = null
+    let timerId = null
+    let idleId = null
+
+    const init = async () => {
+      if (cancelled) return
+      setMountThreads(true)
+
+      const { gsap } = await import('../../lib/gsap')
+      if (cancelled) return
+
       const mm = gsap.matchMedia()
-      let split = null
-
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        if (headlineRef.current) {
-          split = SplitText.create(headlineRef.current, {
-            type: 'words,chars',
-          })
-
-          gsap.from(eyebrowRef.current, {
-            y: 16,
-            opacity: 0,
-            duration: 0.7,
-            ease: 'power3.out',
-          })
-
-          gsap.from(split.chars, {
-            y: 26,
-            opacity: 0,
-            duration: 0.75,
-            stagger: 0.016,
-            ease: 'power3.out',
-            delay: 0.08,
-          })
-
-          gsap.from(ctaRef.current, {
-            y: 20,
-            opacity: 0,
-            duration: 0.7,
-            ease: 'power3.out',
-            delay: 0.3,
-          })
-        }
-
         if (ribbonRef.current) {
           gsap.fromTo(
             ribbonRef.current,
@@ -109,17 +88,29 @@ export function Hero() {
         }
       })
 
-      return () => {
-        split?.revert()
-        mm.revert()
-      }
-    },
-    { scope: containerRef }
-  )
+      cleanupGsap = () => mm.revert()
+    }
 
-  const handleSlideChange = (nextIndex) => {
+    if (typeof window.requestIdleCallback === 'function') {
+      idleId = window.requestIdleCallback(init, { timeout: 800 })
+    } else {
+      timerId = window.setTimeout(init, 150)
+    }
+
+    return () => {
+      cancelled = true
+      if (timerId !== null) window.clearTimeout(timerId)
+      if (idleId !== null && typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(idleId)
+      }
+      cleanupGsap?.()
+    }
+  }, [])
+
+  const handleSlideChange = async (nextIndex) => {
     setSlideIndex(nextIndex)
     if (slideSubRef.current) {
+      const { gsap } = await import('../../lib/gsap')
       gsap.fromTo(
         slideSubRef.current,
         { opacity: 0, y: 10 },
@@ -136,22 +127,27 @@ export function Hero() {
       ref={containerRef}
       className="relative min-h-screen w-full overflow-hidden border-b border-black/[0.07] bg-white text-ink flex flex-col justify-between pt-24 pb-8 md:pt-28"
     >
-      {/* Full-bleed Hero animation video background (clean native loop, zero fade) */}
+      {/* Full-bleed Hero Threads WebGL background */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden bg-white"
       >
-        <video
+        <div
           ref={ribbonRef}
-          src="/videos/hero-animation.mp4"
-          poster="/media/hero-ribbon.png"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          className="h-full w-full object-cover object-right will-change-transform select-none"
-        />
+          className="relative h-full w-full will-change-transform select-none"
+        >
+          {mountThreads && (
+            <Threads
+              color={[0.769, 0.973, 0.165]}
+              accentColor={[0.302, 0.486, 0.059]}
+              lineCount={60}
+              amplitude={1.5}
+              distance={0.35}
+              enableMouseInteraction={true}
+              className="h-full w-full"
+            />
+          )}
+        </div>
         {/* Subtle white gradient overlay for crisp text readability */}
         <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/55 to-transparent lg:w-[62%]" />
         <div className="absolute inset-0 bg-white/35 lg:hidden" />
@@ -160,17 +156,14 @@ export function Hero() {
       {/* Left Headline Column */}
       <div className="relative z-20 flex w-full flex-1 items-center px-5 sm:px-6 lg:px-8 xl:px-10">
         <div ref={heroCopyRef} className="max-w-xl py-8 lg:py-12 will-change-transform">
-          <div ref={eyebrowRef} className="mb-6 flex items-center gap-4">
+          <div className="mb-6 flex items-center gap-4">
             <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-muted">
               {activeSlide.eyebrow}
             </span>
             <span className="h-px w-16 bg-ink/25" aria-hidden="true" />
           </div>
 
-          <h1
-            ref={headlineRef}
-            className="font-display text-5xl font-bold leading-[0.98] tracking-tight text-ink sm:text-6xl lg:text-7xl xl:text-[5.25rem]"
-          >
+          <h1 className="font-display text-5xl font-bold leading-[0.98] tracking-tight text-ink sm:text-6xl lg:text-7xl xl:text-[5.25rem]">
             We build
             <br />
             software that
@@ -178,7 +171,7 @@ export function Hero() {
             <span className="text-accent-text">moves</span> business.
           </h1>
 
-          <div ref={ctaRef} className="mt-8 space-y-7">
+          <div className="mt-8 space-y-7">
             <p
               ref={slideSubRef}
               className="max-w-sm whitespace-pre-line text-sm leading-relaxed text-muted md:text-base"

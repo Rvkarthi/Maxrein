@@ -7,10 +7,10 @@ import { gsap, Flip, ScrollTrigger, useGSAP } from '../../lib/gsap'
 import { products, productCategories } from '../../data/products'
 
 const PREVIEW_IMAGES = [
-  '/media/products-dashboard.png',
-  '/media/work-atrium.png',
-  '/media/wave-ribbons.png',
-  '/media/hero-ribbon.png',
+  '/media/products-dashboard.webp',
+  '/media/work-atrium.webp',
+  '/media/wave-ribbons.webp',
+  '/hero-animation-webp-frames/ezgif-frame-001.webp',
 ]
 
 function cleanProductName(name = '') {
@@ -211,7 +211,7 @@ export function ProductsSection() {
                   <div className="flex items-baseline gap-4 sm:gap-6">
                     <span
                       className={`font-mono text-xs font-medium tabular-nums transition-colors duration-200 ${
-                        isActive ? 'text-accent-text' : 'text-muted/60'
+                        isActive ? 'text-accent-text' : 'text-muted'
                       }`}
                     >
                       {String(idx + 1).padStart(2, '0')}
@@ -258,6 +258,9 @@ export function ProductsSection() {
                         <img
                           src={mobileSrc}
                           alt={displayName}
+                          width={1200}
+                          height={800}
+                          loading="lazy"
                           className="h-52 w-full object-cover"
                         />
                       </div>
@@ -289,6 +292,9 @@ export function ProductsSection() {
                 key={previewSrc}
                 src={previewSrc}
                 alt={cleanProductName(currentProduct.name)}
+                width={1200}
+                height={800}
+                loading="lazy"
                 className="h-full w-full object-cover will-change-transform"
               />
               <div

@@ -28,7 +28,7 @@ export function AboutSection() {
         if (cardRef.current) {
           gsap.fromTo(
             cardRef.current,
-            { scale: 0.91, y: 48, opacity: 0.72 },
+            { scale: 0.91, y: 48, opacity: 1 },
             {
               scale: 1,
               y: 0,
@@ -107,9 +107,10 @@ export function AboutSection() {
         if (paragraphRef.current) {
           paragraphSplit = SplitText.create(paragraphRef.current, {
             type: 'words',
+            aria: 'none',
           })
 
-          gsap.set(paragraphSplit.words, { opacity: 0.18 })
+          gsap.set(paragraphSplit.words, { opacity: 0.75 })
 
           gsap.to(paragraphSplit.words, {
             opacity: 1,
@@ -249,8 +250,11 @@ export function AboutSection() {
           <div ref={mouseGroupRef} className="relative h-full w-full will-change-transform">
             <img
               ref={imageRef}
-              src="/media/about-bust.png"
+              src="/media/about-bust.webp"
               alt="Classical marble bust with neon lime-green light slice"
+              width={1024}
+              height={1024}
+              loading="lazy"
               className="h-full w-full object-contain object-right-bottom will-change-transform select-none pt-6"
             />
 
@@ -302,7 +306,7 @@ export function AboutSection() {
                 href="/about"
                 className="group inline-flex items-center gap-3 rounded-full border border-border bg-white py-1.5 pr-1.5 pl-5 text-sm font-semibold text-ink shadow-sm transition-transform duration-300 hover:scale-[1.02]"
               >
-                <span>Learn More</span>
+                <span>Explore Our Story</span>
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent text-ink">
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                 </span>
@@ -313,8 +317,11 @@ export function AboutSection() {
           {/* Mobile/Tablet image fallback */}
           <div className="lg:hidden overflow-hidden rounded-2xl">
             <img
-              src="/media/about-bust.png"
+              src="/media/about-bust.webp"
               alt="Classical marble bust with neon lime-green light slice"
+              width={1024}
+              height={1024}
+              loading="lazy"
               className="w-full h-auto object-cover"
             />
           </div>

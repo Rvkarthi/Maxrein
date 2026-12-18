@@ -1,10 +1,15 @@
 'use client'
 
+import dynamic from 'next/dynamic'
 import { useLenisScroll } from '../../hooks/useLenisScroll'
-import { ScrollProgress } from '../ui/ScrollProgress'
 import { Navbar } from './Navbar'
-import { Footer } from './Footer'
 import { PageTransition } from './PageTransition'
+
+const ScrollProgress = dynamic(
+  () => import('../ui/ScrollProgress').then((m) => m.ScrollProgress),
+  { ssr: false }
+)
+const Footer = dynamic(() => import('./Footer').then((m) => m.Footer))
 
 export function ClientShell({ children }) {
   useLenisScroll()

@@ -97,7 +97,7 @@ export function TechStackStrip() {
           >
             {[...ROW_TWO, ...ROW_TWO].map((tech, idx) => (
               <span key={`r2-${idx}`} className="inline-flex items-center gap-8 pr-8">
-                <span className="font-display text-3xl font-semibold tracking-tight text-ink/25 sm:text-4xl lg:text-5xl">
+                <span className="font-display text-3xl font-semibold tracking-tight text-ink/60 sm:text-4xl lg:text-5xl">
                   {tech}
                 </span>
                 <span className="h-1.5 w-1.5 rounded-full bg-ink/20" aria-hidden="true" />

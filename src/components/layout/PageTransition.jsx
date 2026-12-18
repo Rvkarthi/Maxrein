@@ -8,6 +8,7 @@ export function PageTransition({ children }) {
   const scopeRef = useRef(null)
   const curtainRef = useRef(null)
   const contentRef = useRef(null)
+  const isFirstRender = useRef(true)
   const pathname = usePathname()
 
   useEffect(() => {
@@ -16,6 +17,14 @@ export function PageTransition({ children }) {
 
   useGSAP(
     () => {
+      if (isFirstRender.current) {
+        isFirstRender.current = false
+        if (curtainRef.current) {
+          gsap.set(curtainRef.current, { scaleY: 0, opacity: 0 })
+        }
+        return
+      }
+
       const curtain = curtainRef.current
       const content = contentRef.current
       if (!content) return

@@ -1,7 +1,7 @@
 import rawProjects from '../data/projects.json'
 import type { Project } from '../types/project'
 
-export const FALLBACK_IMAGE = '/media/work-atrium.png'
+export const FALLBACK_IMAGE = '/media/work-atrium.webp'
 
 const normalizedProjects: Project[] = (
   Array.isArray(rawProjects) ? (rawProjects as Array<Partial<Project>>) : []
